@@ -1,0 +1,26 @@
+>> clc
+clear
+close all
+
+%% Parámetros
+Fs = 1000;          % Frecuencia de muestreo (Hz)
+T = 1;              % Duración (segundos)
+t = 0:1/Fs:T-1/Fs;  % Vector de tiempo
+f0 = 50;            % Frecuencia de la señal (Hz)
+
+%% Señal senoidal
+x_sen = sin(2*pi*f0*t);
+
+%% FFT
+N = length(x_sen);
+X = fft(x_sen);
+X = fftshift(X);
+
+f = (-N/2:N/2-1)*(Fs/N);
+
+figure
+plot(f, abs(X)/N,'LineWidth',2)
+grid on
+title('FFT Señal Senoidal')
+xlabel('Frecuencia (Hz)')
+ylabel('|X(f)|')
